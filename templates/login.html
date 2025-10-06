@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        * { 
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            user-select: none;
+            overflow-y: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: hsl(218deg 50% 91%);
+            height: 100vh;
+            margin: 0;
+        }
+
+        .screen-1 {
+            background: hsl(213deg 85% 97%);
+            padding: 2em;
+            display: flex;
+            flex-direction: column;
+            border-radius: 30px;
+            box-shadow: 0 0 2em hsl(231deg 62% 94%);
+            gap: 2em;
+            width: 400px;
+        }
+
+        .screen-1 .logo {
+            margin-top: -3em;
+            align-self: center;
+        }
+
+        .screen-1 .email {
+            background: hsl(0deg 0% 100%);
+            box-shadow: 0 0 2em hsl(231deg 62% 94%);
+            padding: 1em;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5em;
+            border-radius: 20px;
+            color: hsl(0deg 0% 30%);
+            margin-top: -3em;
+        }
+
+        .screen-1 .email .sec-2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+        }
+
+        .screen-1 .email input {
+            outline: none;
+            border: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        .screen-1 .email input::placeholder {
+            color: hsl(0deg 0% 0%);
+            font-size: 0.9em;
+        }
+
+        .screen-1 .email ion-icon {
+            color: hsl(0deg 0% 30%);
+            font-size: 1.2em;
+        }
+
+        .screen-1 .password {
+            background: hsl(0deg 0% 100%);
+            box-shadow: 0 0 2em hsl(231deg 62% 94%);
+            padding: 1em;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5em;
+            border-radius: 20px;
+            color: hsl(0deg 0% 30%);
+        }
+
+        .screen-1 .password .sec-2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+        }
+
+        .screen-1 .password input {
+            outline: none;
+            border: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        .screen-1 .password input::placeholder {
+            color: hsl(0deg 0% 0%);
+            font-size: 0.9em;
+        }
+
+        .screen-1 .password ion-icon {
+            color: hsl(0deg 0% 30%);
+            font-size: 1.2em;
+        }
+
+        .screen-1 .password .show-hide {
+            margin-left: auto;
+            cursor: pointer;
+        }
+
+        .screen-1 .login {
+            padding: 1em;
+            background: hsl(233deg 36% 38%);
+            color: hsl(0 0 100);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1em;
+            transition: background 0.3s ease;
+        }
+
+        .screen-1 .login:hover {
+            background: hsl(233deg 36% 28%);
+        }
+
+        .screen-1 .footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7em;
+            color: hsl(0deg 0% 37%);
+            padding-bottom: 1em;
+        }
+
+        .screen-1 .footer span {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .screen-1 .footer span:hover {
+            color: hsl(233deg 36% 38%);
+        }
+
+        button { 
+            cursor: pointer; 
+        }
+
+        label {
+            font-size: 0.9em;
+            font-weight: 500;
+            margin-bottom: 0.2em;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="screen-1">
+        <!-- Message Display -->
+        <div id="message" class="message"></div>
+
+        <!-- SVG Logo -->
+        <svg class="logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="300" height="300" viewBox="0 0 640 480" xml:space="preserve">
+            <!-- Your SVG logo code here -->
+            <g transform="matrix(3.31 0 0 3.31 320.4 240.4)">
+                <circle style="stroke: rgb(0, 0, 0); stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(61, 71, 133); fill-rule: nonzero; opacity: 1" cx="0" cy="0" r="40"/>
+            </g>
+            <g transform="matrix(0.98 0 0 0.98 268.7 213.7)">
+                <circle style="stroke: rgb(0, 0, 0); stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255, 255, 255); fill-rule: nonzero; opacity: 1" cx="0" cy="0" r="40"/>
+            </g>
+            <!-- Add your full SVG logo code -->
+        </svg>
+
+        <!-- Email Input -->
+        <div class="email">
+            <label for="email">Email Address</label>
+            <div class="sec-2">
+                <ion-icon name="mail-outline"></ion-icon>
+                <input type="email" name="email" placeholder="Username@gmail.com" id="email">
+            </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="password">
+            <label for="password">Password</label>
+            <div class="sec-2">
+                <ion-icon name="lock-closed-outline"></ion-icon>
+                <input class="pas" type="password" name="password" placeholder="············" id="password">
+                <ion-icon class="show-hide" name="eye-outline"></ion-icon>
+            </div>
+        </div>
+
+        <!-- Login Button -->
+        <button class="login" id="loginBtn">Login</button>
+
+        <!-- Footer Links -->
+        <div class="footer">
+            <span id="signupBtn">Sign up</span>
+            <span>Forgot Password?</span>
+        </div>
+    </div>
+
+    <script>
+        // Password show/hide functionality
+        document.querySelector('.show-hide').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Toggle eye icon
+            this.name = type === 'password' ? 'eye-outline' : 'eye-off-outline';
+        });
+
+        // Show message function
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Login function
+        document.getElementById('loginBtn').addEventListener('click', async function() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = this;
+            
+            if (!email || !password) {
+                showMessage('Please fill in both email and password fields.', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Logging in...';
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage(data.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 1000);
+                } else {
+                    showMessage(data.message, 'error');
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Login';
+            }
+        });
+
+        // Sign up function
+        document.getElementById('signupBtn').addEventListener('click', async function() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                showMessage('Please fill in both email and password fields.', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage('Password must be at least 6 characters.', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage(data.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 1000);
+                } else {
+                    showMessage(data.message, 'error');
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+            }
+        });
+
+        // Enter key to submit
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('loginBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>

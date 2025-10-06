@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - Ferrari Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ferrari-red: #e32121;
+            --ferrari-yellow: #ffd700;
+            --dark-bg: #0a0a0a;
+            --light-text: #ffffff;
+            --accent-gold: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark-bg);
+            color: var(--light-text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .results-container {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--ferrari-red);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .results-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--ferrari-red);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--ferrari-red);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .results-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--ferrari-yellow);
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--ferrari-red);
+            margin: 2rem 0;
+            text-shadow: 0 0 20px rgba(227, 33, 33, 0.5);
+        }
+
+        .score-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--light-text);
+        }
+
+        .performance-message {
+            font-size: 1.3rem;
+            margin: 2rem 0;
+            padding: 1rem;
+            border-radius: 10px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--ferrari-yellow);
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--ferrari-red);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff2a2a;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--ferrari-yellow);
+            border: 2px solid var(--ferrari-yellow);
+        }
+
+        .btn-secondary:hover {
+            background: var(--ferrari-yellow);
+            color: var(--dark-bg);
+            transform: translateY(-2px);
+        }
+
+        .trophy {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="results-container">
+        <div class="logo">FERRARI<span>QUIZ</span></div>
+        <h1 class="results-title">QUIZ COMPLETED!</h1>
+        
+        <div class="trophy">🏆</div>
+        
+        <div class="score-display">{{ score }}/{{ total_questions }}</div>
+        
+        <div class="score-text">
+            You scored {{ score }} out of {{ total_questions }} questions correctly!
+        </div>
+
+        <div class="performance-message">
+            {% if score == total_questions %}
+                🎉 Perfect! You're a Ferrari expert! 🏎️💨
+            {% elif score >= total_questions * 0.8 %}
+                Excellent! You know your Ferraris well! 🔥
+            {% elif score >= total_questions * 0.6 %}
+                Good job! You're on the right track! 👍
+            {% else %}
+                Keep learning about Ferrari's legacy! 📚
+            {% endif %}
+        </div>
+
+        <div class="actions">
+            <a href="/restart_quiz" class="btn btn-primary">Try Again</a>
+            <a href="/logout" class="btn btn-secondary">Logout</a>
+        </div>
+    </div>
+</body>
+</html>
